@@ -292,6 +292,7 @@ export function App() {
           <ExamView
             key={examViewKey}
             initialPracticeFilter={practiceTrigger}
+            practicedQuestionIds={progress.practicedQuestionIds}
             onRecordWrong={handleRecordWrong}
             onMarkPracticed={handleMarkPracticed}
             onSaveExamResult={handleSaveExamResult}

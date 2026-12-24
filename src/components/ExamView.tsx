@@ -26,6 +26,7 @@ import { ScenarioDiagramSvg } from './ScenarioDiagramSvg';
 
 interface ExamViewProps {
   initialPracticeFilter?: 'all' | 'scenario' | KnowledgeCategoryId;
+  practicedQuestionIds: string[];
   onRecordWrong: (questionId: string, selectedIndex: number) => void;
   onMarkPracticed: (questionId: string) => void;
   onSaveExamResult: (record: ExamHistoryRecord) => void;
@@ -46,6 +47,7 @@ const ALL_DOMAINS: ExamDomain[] = [
 
 export const ExamView: React.FC<ExamViewProps> = ({
   initialPracticeFilter,
+  practicedQuestionIds,
   onRecordWrong,
   onMarkPracticed,
   onSaveExamResult,
@@ -103,7 +105,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
   }, [secondsLeft, mode, timedMode]);
 
   function startMockExam(useTimer: boolean) {
-    const slots = generateOfficialMockExam();
+    const slots = generateOfficialMockExam(practicedQuestionIds);
     setMockSlots(slots);
     setMockAnswers({});
     setFlaggedIndices(new Set());
@@ -214,6 +216,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
     []
   );
 
+  const unseenCount = useMemo(() => {
+    const set = new Set(practicedQuestionIds);
+    return ALL_QUESTIONS.filter((q) => !set.has(q.id)).length;
+  }, [practicedQuestionIds]);
+
   // ==================== LOBBY VIEW ====================
   if (mode === 'lobby') {
     return (
@@ -238,9 +245,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
               严格遵循瑞典交通局 Kunskapsprov B 规则：共 70 题随机混排，其中 5 道为不计分官方测试题（考中不可见，交卷后揭晓）。
             </p>
             <ul className="mode-specs">
-              <li>✅ 计分题满分 65 分，<strong>52 分及格（GODKÄND）</strong></li>
+              <li>✅ 计分题满分 65 分，<strong>52 分及格（GODKÄND）</strong>；按官方五大科目权重抽题</li>
               <li>⏱️ 官方标准限时 <strong>50 分钟</strong>（可选不限时练习模式）</li>
-              <li>🧭 必含 <strong>24 道左右“情景判断”题</strong>，涵盖让行/环岛/湿滑/动物/盲区</li>
+              <li>🧭 必含 <strong>20+ 道“情景判断”题</strong>，并<strong>优先抽取尚未刷过的新题</strong>（当前未刷 {unseenCount}/{ALL_QUESTIONS.length}）</li>
               <li>📊 交卷后提供五大科目诊断报告与逐题官方解析，错题自动记入错题本</li>
             </ul>
             <div className="mode-btn-row">
@@ -279,7 +286,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               <button type="button" className="practice-item" onClick={() => startPractice('all')}>
                 <div>
                   <strong>全部题库顺序/随机刷题</strong>
-                  <span>覆盖全站 80 道精选 B 照理论题</span>
+                  <span>覆盖全站 {ALL_QUESTIONS.length} 道精选 B 照理论题</span>
                 </div>
                 <span className="count-tag">{ALL_QUESTIONS.length} 题</span>
               </button>

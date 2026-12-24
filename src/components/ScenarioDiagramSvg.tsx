@@ -19,6 +19,19 @@ export const ScenarioDiagramSvg: React.FC<ScenarioDiagramSvgProps> = ({ visualId
       'sign-miljozon': { id: 'E22', caption: '环保区标志示意图' },
       'sign-datumparkering': { id: 'T6', caption: '附加时段牌示例' },
       'sign-motesforetrade': { id: 'B6', caption: '窄路会车标志示意图' },
+      'sign-kurva': { id: 'A1', caption: '前方危险弯道标志示意图' },
+      'sign-vilt': { id: 'A19', caption: '野生动物警告标志示意图' },
+      'sign-vagarbete': { id: 'A20', caption: '道路施工警告标志示意图' },
+      'sign-vagkorsning': { id: 'A28', caption: '交叉路口警告标志示意图' },
+      'sign-overgangsstalle': { id: 'A11', caption: '前方斑马线警告标志示意图' },
+      'sign-forbud-fordon': { id: 'C2', caption: '禁止车辆通行标志示意图' },
+      'sign-omkorning': { id: 'C27', caption: '禁止超车标志示意图' },
+      'sign-hastighet50': { id: 'C31', caption: '最高限速标志示意图' },
+      'sign-parkering-forbud': { id: 'C35', caption: '禁止停放标志示意图' },
+      'sign-stanna-forbud': { id: 'C39', caption: '禁止停车与停放标志示意图' },
+      'sign-rakt-fram': { id: 'D1', caption: '强制直行标志示意图' },
+      'sign-motorvag': { id: 'E1', caption: '高速公路标志示意图' },
+      'sign-stracka': { id: 'T1', caption: '路段范围附加牌示意图' },
     };
     const info = signMap[visualId] ?? { id: 'B1', caption: '标志示意图' };
     return (

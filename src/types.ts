@@ -69,7 +69,20 @@ export type ScenarioVisualId =
   | 'sign-gangfartsomrade'
   | 'sign-miljozon'
   | 'sign-datumparkering'
-  | 'sign-motesforetrade';
+  | 'sign-motesforetrade'
+  | 'sign-kurva'
+  | 'sign-vilt'
+  | 'sign-vagarbete'
+  | 'sign-vagkorsning'
+  | 'sign-overgangsstalle'
+  | 'sign-forbud-fordon'
+  | 'sign-omkorning'
+  | 'sign-hastighet50'
+  | 'sign-parkering-forbud'
+  | 'sign-stanna-forbud'
+  | 'sign-rakt-fram'
+  | 'sign-motorvag'
+  | 'sign-stracka';
 
 export interface Question {
   id: string;
