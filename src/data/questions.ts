@@ -13,6 +13,10 @@ import { QUESTIONS_PART_11 } from './questionsPart11';
 import { QUESTIONS_PART_12 } from './questionsPart12';
 import { QUESTIONS_PART_13 } from './questionsPart13';
 import { QUESTIONS_PART_14 } from './questionsPart14';
+import { QUESTIONS_PART_15 } from './questionsPart15';
+import { QUESTIONS_PART_16 } from './questionsPart16';
+import { QUESTIONS_PART_17 } from './questionsPart17';
+import { QUESTIONS_PART_18 } from './questionsPart18';
 
 function hashId(id: string): number {
   let h = 2166136261;
@@ -71,6 +75,10 @@ export const ALL_QUESTIONS: Question[] = [
   ...QUESTIONS_PART_12,
   ...QUESTIONS_PART_13,
   ...QUESTIONS_PART_14,
+  ...QUESTIONS_PART_15,
+  ...QUESTIONS_PART_16,
+  ...QUESTIONS_PART_17,
+  ...QUESTIONS_PART_18,
 ].map(balanceQuestionOptions);
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
