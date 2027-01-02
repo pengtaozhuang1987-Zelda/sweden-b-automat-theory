@@ -17,6 +17,7 @@ import { QUESTIONS_PART_15 } from './questionsPart15';
 import { QUESTIONS_PART_16 } from './questionsPart16';
 import { QUESTIONS_PART_17 } from './questionsPart17';
 import { QUESTIONS_PART_18 } from './questionsPart18';
+import { QUESTIONS_EN_MAP } from './questionsEn';
 
 function hashId(id: string): number {
   let h = 2166136261;
@@ -51,11 +52,23 @@ function balanceQuestionOptions(q: Question): Question {
     stripBoldMarkers(q.options[perm[3]]),
   ];
   const newCorrectIndex = perm.indexOf(q.correctIndex) as 0 | 1 | 2 | 3;
+  const en = QUESTIONS_EN_MAP[q.id];
+  const newOptionsEn: [string, string, string, string] | undefined = en
+    ? [
+        stripBoldMarkers(en.o[perm[0]]),
+        stripBoldMarkers(en.o[perm[1]]),
+        stripBoldMarkers(en.o[perm[2]]),
+        stripBoldMarkers(en.o[perm[3]]),
+      ]
+    : undefined;
   return {
     ...q,
     prompt: stripBoldMarkers(q.prompt),
+    promptEn: en ? stripBoldMarkers(en.p) : q.promptEn,
     options: newOptions,
+    optionsEn: newOptionsEn ?? q.optionsEn,
     explanation: stripBoldMarkers(q.explanation),
+    explanationEn: en ? stripBoldMarkers(en.e) : q.explanationEn,
     correctIndex: newCorrectIndex,
   };
 }

@@ -1795,4 +1795,128 @@ button {
   .q-prompt {
     font-size: 16px;
   }
+  .q-prompt-en {
+    font-size: 14px;
+  }
+}
+
+/* ==================== BILINGUAL QUESTION CONTROLS ==================== */
+.lobby-lang-row {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lobby-lang-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.lang-switcher-compact .lang-pill {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.lang-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.12s ease;
+  white-space: nowrap;
+}
+
+.lang-pill:hover {
+  color: var(--text);
+}
+
+.lang-pill.active {
+  background: var(--sv-blue);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 75, 135, 0.25);
+}
+
+.review-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.q-prompt-zh,
+.q-prompt-en-main {
+  display: block;
+}
+
+.q-prompt-en {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--sv-blue-dark);
+}
+
+.opt-bilingual {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.opt-zh,
+.opt-en-main {
+  display: block;
+}
+
+.opt-en {
+  display: block;
+  font-size: 0.88em;
+  line-height: 1.42;
+  color: var(--text-muted);
+}
+
+.option-btn.selected .opt-en {
+  color: #1e3a5f;
+}
+
+.review-opt {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.review-opt-text {
+  flex: 1;
+  min-width: 180px;
+}
+
+.exp-heading {
+  margin-bottom: 4px !important;
+}
+
+.exp-en {
+  margin-top: 6px !important;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.14);
+  font-size: 0.92em;
+  line-height: 1.52;
+  color: var(--text-muted);
 }

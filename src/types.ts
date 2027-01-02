@@ -84,6 +84,14 @@ export type ScenarioVisualId =
   | 'sign-motorvag'
   | 'sign-stracka';
 
+export type QuestionLangMode = 'bilingual' | 'en' | 'zh';
+
+export interface QuestionEnEntry {
+  p: string;
+  o: [string, string, string, string];
+  e: string;
+}
+
 export interface Question {
   id: string;
   domain: ExamDomain;
@@ -91,11 +99,14 @@ export interface Question {
   isScenarioJudgment: boolean;
   tags: QuestionTag[];
   prompt: string;
+  promptEn?: string;
   swedishHint?: string;
   visualId?: ScenarioVisualId;
   options: [string, string, string, string];
+  optionsEn?: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  explanationEn?: string;
   officialRule: string;
 }
 

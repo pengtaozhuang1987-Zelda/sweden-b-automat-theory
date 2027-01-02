@@ -23,6 +23,13 @@ import {
   Question,
 } from '../types';
 import { ScenarioDiagramSvg } from './ScenarioDiagramSvg';
+import {
+  LangModeSwitcher,
+  renderBilingualExplanation,
+  renderBilingualOption,
+  renderBilingualPrompt,
+  useQuestionLangMode,
+} from './BilingualControls';
 
 interface ExamViewProps {
   initialPracticeFilter?: 'all' | 'scenario' | KnowledgeCategoryId;
@@ -53,6 +60,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
   onSaveExamResult,
 }) => {
   const [mode, setMode] = useState<Mode>('lobby');
+  const [langMode, setLangMode] = useQuestionLangMode();
 
   // Mock Exam State
   const [mockSlots, setMockSlots] = useState<ExamQuestionSlot[]>([]);
@@ -234,6 +242,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
           <p className="muted-text">
             全面覆盖自动挡 B 照（Villkor 78）、2026 最新法规、交通标志及高危道路情景判断。
           </p>
+          <div className="lobby-lang-row">
+            <span className="lobby-lang-label">题库显示语言 / Question Language：</span>
+            <LangModeSwitcher mode={langMode} onChange={setLangMode} />
+          </div>
         </section>
 
         <div className="exam-modes-grid">
@@ -333,6 +345,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <span className="answered-pill">已答 {answeredCount}/70</span>
           </div>
           <div className="exam-topbar-right">
+            <LangModeSwitcher mode={langMode} onChange={setLangMode} compact />
             {timedMode ? (
               <span className={`timer-pill ${secondsLeft < 300 ? 'urgent' : ''}`}>
                 <Clock size={15} /> {formatTime(secondsLeft)}
@@ -421,11 +434,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
           {q.visualId && <ScenarioDiagramSvg visualId={q.visualId} />}
 
-          <h2 className="q-prompt">{q.prompt}</h2>
+          <h2 className="q-prompt">{renderBilingualPrompt(q, langMode)}</h2>
           {q.swedishHint && <p className="q-sv-hint">{q.swedishHint}</p>}
 
           <div className="options-list">
-            {q.options.map((opt, optIdx) => {
+            {q.options.map((_, optIdx) => {
               const selected = mockAnswers[currentIdx] === optIdx;
               return (
                 <button
@@ -440,7 +453,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   }
                 >
                   <span className="option-letter">{OPTION_LABELS[optIdx]}</span>
-                  <span className="option-text">{opt}</span>
+                  <span className="option-text">{renderBilingualOption(q, optIdx, langMode)}</span>
                 </button>
               );
             })}
@@ -559,7 +572,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
         <section className="review-section">
           <div className="review-header">
             <h3>逐题答案与官方解析</h3>
-            <div className="filter-pills">
+            <div className="review-controls-group">
+              <LangModeSwitcher mode={langMode} onChange={setLangMode} compact />
+              <div className="filter-pills">
               <button
                 type="button"
                 className={`pill-btn ${reviewFilter === 'all' ? 'active' : ''}`}
@@ -588,6 +603,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               >
                 揭晓 5 道测试题
               </button>
+              </div>
             </div>
           </div>
 
@@ -621,10 +637,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   </div>
 
                   {q.visualId && <ScenarioDiagramSvg visualId={q.visualId} />}
-                  <p className="review-prompt">{q.prompt}</p>
+                  <p className="review-prompt">{renderBilingualPrompt(q, langMode)}</p>
 
                   <div className="review-options">
-                    {q.options.map((opt, optIdx) => {
+                    {q.options.map((_, optIdx) => {
                       const isRight = optIdx === q.correctIndex;
                       const isPicked = optIdx === chosen;
                       return (
@@ -634,7 +650,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
                             isPicked && !isRight ? 'wrong' : ''
                           }`}
                         >
-                          <strong>{OPTION_LABELS[optIdx]}.</strong> {opt}
+                          <strong>{OPTION_LABELS[optIdx]}.</strong>{' '}
+                          <span className="review-opt-text">
+                            {renderBilingualOption(q, optIdx, langMode)}
+                          </span>
                           {isRight && <span className="opt-tag right">正确答案</span>}
                           {isPicked && !isRight && <span className="opt-tag wrong">你的选择</span>}
                         </div>
@@ -643,10 +662,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   </div>
 
                   <div className="explanation-box">
-                    <p>
-                      <strong>题目解析：</strong>
-                      {q.explanation}
+                    <p className="exp-heading">
+                      <strong>{langMode === 'en' ? 'Explanation:' : '题目解析：'}</strong>
                     </p>
+                    {renderBilingualExplanation(q, langMode)}
                     <p className="official-rule-line">依据：{q.officialRule}</p>
                   </div>
                 </article>
@@ -699,6 +718,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           </span>
         </div>
         <div className="exam-topbar-right">
+          <LangModeSwitcher mode={langMode} onChange={setLangMode} compact />
           <button type="button" className="btn-ghost-sm" onClick={() => setMode('lobby')}>
             切换专题 / 返回大厅
           </button>
@@ -720,11 +740,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
         {currentPracticeQ.visualId && <ScenarioDiagramSvg visualId={currentPracticeQ.visualId} />}
 
-        <h2 className="q-prompt">{currentPracticeQ.prompt}</h2>
+        <h2 className="q-prompt">{renderBilingualPrompt(currentPracticeQ, langMode)}</h2>
         {currentPracticeQ.swedishHint && <p className="q-sv-hint">{currentPracticeQ.swedishHint}</p>}
 
         <div className="options-list">
-          {currentPracticeQ.options.map((opt, optIdx) => {
+          {currentPracticeQ.options.map((_, optIdx) => {
             const revealed = practiceSelected !== null;
             const isRight = optIdx === currentPracticeQ.correctIndex;
             const isPicked = optIdx === practiceSelected;
@@ -742,7 +762,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
                 onClick={() => handleSelectPracticeOption(optIdx)}
               >
                 <span className="option-letter">{OPTION_LABELS[optIdx]}</span>
-                <span className="option-text">{opt}</span>
+                <span className="option-text">
+                  {renderBilingualOption(currentPracticeQ, optIdx, langMode)}
+                </span>
               </button>
             );
           })}
@@ -762,7 +784,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                 </>
               )}
             </p>
-            <p>{currentPracticeQ.explanation}</p>
+            {renderBilingualExplanation(currentPracticeQ, langMode)}
             <p className="official-rule-line">官方依据：{currentPracticeQ.officialRule}</p>
           </div>
         )}

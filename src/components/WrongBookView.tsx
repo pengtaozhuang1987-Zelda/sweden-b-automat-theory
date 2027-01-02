@@ -14,6 +14,13 @@ import {
 import { QUESTION_BY_ID } from '../data/questions';
 import { UserProgress } from '../types';
 import { ScenarioDiagramSvg } from './ScenarioDiagramSvg';
+import {
+  LangModeSwitcher,
+  renderBilingualExplanation,
+  renderBilingualOption,
+  renderBilingualPrompt,
+  useQuestionLangMode,
+} from './BilingualControls';
 
 interface WrongBookViewProps {
   progress: UserProgress;
@@ -33,6 +40,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
   onImportProgress,
 }) => {
   const [filter, setFilter] = useState<'active' | 'resolved' | 'scenario' | 'all'>('active');
+  const [langMode, setLangMode] = useQuestionLangMode();
   const [retryMode, setRetryMode] = useState(false);
   const [retryIdx, setRetryIdx] = useState(0);
   const [retrySelected, setRetrySelected] = useState<number | null>(null);
@@ -104,6 +112,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
             <span className="answered-pill">历史错 {current.rec.wrongCount} 次</span>
           </div>
           <div className="exam-topbar-right">
+            <LangModeSwitcher mode={langMode} onChange={setLangMode} compact />
             <button type="button" className="btn-ghost-sm" onClick={() => setRetryMode(false)}>
               返回错题列表
             </button>
@@ -123,10 +132,10 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
           </div>
 
           {q.visualId && <ScenarioDiagramSvg visualId={q.visualId} />}
-          <h2 className="q-prompt">{q.prompt}</h2>
+          <h2 className="q-prompt">{renderBilingualPrompt(q, langMode)}</h2>
 
           <div className="options-list">
-            {q.options.map((opt, idx) => {
+            {q.options.map((_, idx) => {
               const revealed = retrySelected !== null;
               const isRight = idx === q.correctIndex;
               const isPicked = idx === retrySelected;
@@ -144,7 +153,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                   onClick={() => setRetrySelected(idx)}
                 >
                   <span className="option-letter">{OPTION_LABELS[idx]}</span>
-                  <span className="option-text">{opt}</span>
+                  <span className="option-text">{renderBilingualOption(q, idx, langMode)}</span>
                 </button>
               );
             })}
@@ -163,7 +172,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                   </>
                 )}
               </p>
-              <p>{q.explanation}</p>
+              {renderBilingualExplanation(q, langMode)}
               <p className="official-rule-line">依据：{q.officialRule}</p>
               <div className="retry-action-row">
                 {retrySelected === q.correctIndex && (
@@ -265,6 +274,7 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
         </div>
 
         <div className="backup-actions">
+          <LangModeSwitcher mode={langMode} onChange={setLangMode} compact />
           {activeRecords.length > 0 && (
             <button
               type="button"
@@ -343,10 +353,10 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
               </div>
 
               {question.visualId && <ScenarioDiagramSvg visualId={question.visualId} />}
-              <p className="review-prompt">{question.prompt}</p>
+              <p className="review-prompt">{renderBilingualPrompt(question, langMode)}</p>
 
               <div className="review-options">
-                {question.options.map((opt, idx) => {
+                {question.options.map((_, idx) => {
                   const isRight = idx === question.correctIndex;
                   const isLastWrong = idx === rec.lastSelectedIndex;
                   return (
@@ -356,7 +366,10 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
                         isLastWrong && !isRight ? 'wrong' : ''
                       }`}
                     >
-                      <strong>{OPTION_LABELS[idx]}.</strong> {opt}
+                      <strong>{OPTION_LABELS[idx]}.</strong>{' '}
+                      <span className="review-opt-text">
+                        {renderBilingualOption(question, idx, langMode)}
+                      </span>
                       {isRight && <span className="opt-tag right">正确答案</span>}
                       {isLastWrong && !isRight && <span className="opt-tag wrong">上次误选</span>}
                     </div>
@@ -365,10 +378,10 @@ export const WrongBookView: React.FC<WrongBookViewProps> = ({
               </div>
 
               <div className="explanation-box">
-                <p>
-                  <strong>错题解析：</strong>
-                  {question.explanation}
+                <p className="exp-heading">
+                  <strong>{langMode === 'en' ? 'Explanation:' : '错题解析：'}</strong>
                 </p>
+                {renderBilingualExplanation(question, langMode)}
                 <p className="official-rule-line">官方依据：{question.officialRule}</p>
               </div>
             </article>
